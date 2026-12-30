@@ -2,3 +2,9 @@ venv/
 .github/
 data/
 .venv/
+
+embeddings/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

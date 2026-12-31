@@ -4,6 +4,7 @@ python -m mgc.bench embed AUDIO muq        # once per encoder: muq, mulan, mert,
 python -m mgc.bench choose                 # training and validation songs only
 python -m mgc.bench test                   # the 290 test songs, once
 python -m mgc.bench everyone               # all 929 songs, each scored by a model that never met its artist
+python -m mgc.bench leak OUT               # the network of 2025, from what `python -m mgc.leak` left in OUT
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import data, encoders, probe, stats
+from . import cnn, data, encoders, probe, stats
 
 DATA, SAVED, RESULTS = Path("data"), Path("embeddings"), Path("results")
 
@@ -100,12 +101,36 @@ def everyone() -> None:
     write("everyone.json", {"songs": len(y), "artists": len(set(artist)), "models": result})
 
 
+def leak(out: str) -> None:
+    """The same network and the same pieces under three ways of splitting."""
+    clips, y, artist = table()
+    ids, result = [clip.id for clip in clips], {}
+    for way in cnn.WAYS:
+        found = [np.load(path) for path in sorted(Path(out).glob(f"cnn-{way}-*.npz"))]
+        if not found:
+            continue
+        for saved in found:
+            assert saved["ids"].tolist() == ids, "made with another list of clips"
+        p = np.stack([saved["p"] for saved in found]).astype("float32")
+        pieces, songs = p.argmax(-1) == y[:, None], p.mean(2).argmax(-1) == y
+        row = {"seeds": len(p)}
+        for name, right in (("pieces", pieces.mean(2)), ("songs", songs)):
+            low, high = stats.bootstrap(right.mean(0), artist)
+            row[name] = {"accuracy": round(float(right.mean()), 4), "interval": [round(low, 4), round(high, 4)],
+                         "each seed": [round(float(r.mean()), 4) for r in right]}  # fmt: skip
+        result[way] = row
+        print(way, row)
+    write("leak.json", result)
+
+
 def main() -> None:
     command, *rest = sys.argv[1:] or [""]
     if command == "embed":
         audio, *names = rest
         for name in names or encoders.ENCODERS:
             encoders.embed(name, Path(audio), [clip.id for clip in table()[0]], SAVED / f"{name}.npz")
+    elif command == "leak":
+        leak(*rest)
     elif command in ("choose", "test", "everyone"):
         {"choose": choose, "test": test, "everyone": everyone}[command]()
     else:

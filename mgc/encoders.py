@@ -18,7 +18,8 @@ ENCODERS = {
     "muq": ("OpenMuQ/MuQ-large-msd-iter", 24_000, "CC BY-NC 4.0"),
     "mulan": ("OpenMuQ/MuQ-MuLan-large", 24_000, "CC BY-NC 4.0"),
     "mert": ("m-a-p/MERT-v1-330M", 24_000, "CC BY-NC 4.0"),
-    "clap": ("laion/larger_clap_music", 48_000, "Apache 2.0"),
+    # Not laion/larger_clap_music: the statistics of its first normalisation were never saved, and it hears nothing.
+    "clap": ("laion/larger_clap_music_and_speech", 48_000, "Apache 2.0"),
 }
 
 
@@ -63,8 +64,10 @@ def load(name: str) -> Callable:
     from transformers import ClapModel, ClapProcessor
 
     model, prepare = ClapModel.from_pretrained(weights).eval(), ClapProcessor.from_pretrained(weights)
+    if not model.audio_model.audio_encoder.batch_norm.num_batches_tracked:
+        raise ValueError(f"{weights} comes without the statistics of its first normalisation")
     return lambda x: model.get_audio_features(
-        **prepare(audios=list(x.numpy()), sampling_rate=rate, return_tensors="pt")
+        **prepare(audio=list(x.numpy()), sampling_rate=rate, return_tensors="pt")
     )[:, None]
 
 

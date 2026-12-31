@@ -6,6 +6,9 @@ The protocol, written before the first look at the test side:
 2. Candidates are compared by artist-grouped cross-validation on the training and validation songs.
 3. The winner is fitted once on the training songs alone, and once on training and validation songs,
    and each fit is scored once on the 290 test songs. The first is the one papers report.
+
+It was run twice. `results/first-round` has four encoders. The two of NVIDIA were added after that test
+had been read, because a paper gave them a higher score; the same three steps were then run again.
 """
 
 from __future__ import annotations
@@ -13,6 +16,7 @@ from __future__ import annotations
 from itertools import combinations
 
 import numpy as np
+from joblib import Parallel, delayed
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
@@ -51,11 +55,11 @@ def choose(data: dict[str, np.ndarray], y: np.ndarray, groups: np.ndarray, log=p
     """Best layer and strength of each encoder, then the best set of encoders with those."""
     singles, scores = {}, {}
     for name, x in data.items():
-        table = {}
-        for layer in range(x.shape[2]):
-            for strength in STRENGTHS:
-                p = out_of_fold(x[:, :, layer], y, groups, strength, seeds=range(1))
-                table[layer, strength] = accuracy(p, y)
+        grid = [(layer, strength) for layer in range(x.shape[2]) for strength in STRENGTHS]
+        found = Parallel(n_jobs=-1)(
+            delayed(out_of_fold)(x[:, :, layer], y, groups, strength, seeds=range(1)) for layer, strength in grid
+        )
+        table = {candidate: accuracy(p, y) for candidate, p in zip(grid, found, strict=True)}
         layer, strength = max(table, key=table.get)
         p = out_of_fold(x[:, :, layer], y, groups, strength)
         singles[name] = {"layer": layer, "strength": strength, "p": p}

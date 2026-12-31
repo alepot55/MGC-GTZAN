@@ -1,0 +1,279 @@
+{
+ "chosen": "muq + flamingo",
+ "models": {
+  "muq + flamingo": {
+   "train": {
+    "right": 261,
+    "songs": 290,
+    "accuracy": 0.9,
+    "interval": [
+     0.8311,
+     0.9524
+    ]
+   },
+   "train + valid": {
+    "right": 269,
+    "songs": 290,
+    "accuracy": 0.9276,
+    "interval": [
+     0.8755,
+     0.9658
+    ]
+   }
+  },
+  "muq": {
+   "train": {
+    "right": 240,
+    "songs": 290,
+    "accuracy": 0.8276,
+    "interval": [
+     0.728,
+     0.9033
+    ]
+   },
+   "train + valid": {
+    "right": 247,
+    "songs": 290,
+    "accuracy": 0.8517,
+    "interval": [
+     0.7774,
+     0.9115
+    ]
+   }
+  },
+  "mulan": {
+   "train": {
+    "right": 262,
+    "songs": 290,
+    "accuracy": 0.9034,
+    "interval": [
+     0.8516,
+     0.9434
+    ]
+   },
+   "train + valid": {
+    "right": 259,
+    "songs": 290,
+    "accuracy": 0.8931,
+    "interval": [
+     0.8385,
+     0.9349
+    ]
+   }
+  },
+  "mert": {
+   "train": {
+    "right": 229,
+    "songs": 290,
+    "accuracy": 0.7897,
+    "interval": [
+     0.6992,
+     0.8708
+    ]
+   },
+   "train + valid": {
+    "right": 239,
+    "songs": 290,
+    "accuracy": 0.8241,
+    "interval": [
+     0.7439,
+     0.8953
+    ]
+   }
+  },
+  "clap": {
+   "train": {
+    "right": 230,
+    "songs": 290,
+    "accuracy": 0.7931,
+    "interval": [
+     0.7004,
+     0.8642
+    ]
+   },
+   "train + valid": {
+    "right": 228,
+    "songs": 290,
+    "accuracy": 0.7862,
+    "interval": [
+     0.6643,
+     0.8863
+    ]
+   }
+  },
+  "flamingo": {
+   "train": {
+    "right": 267,
+    "songs": 290,
+    "accuracy": 0.9207,
+    "interval": [
+     0.8589,
+     0.966
+    ]
+   },
+   "train + valid": {
+    "right": 272,
+    "songs": 290,
+    "accuracy": 0.9379,
+    "interval": [
+     0.8873,
+     0.9753
+    ]
+   }
+  },
+  "music-flamingo": {
+   "train": {
+    "right": 261,
+    "songs": 290,
+    "accuracy": 0.9,
+    "interval": [
+     0.8433,
+     0.9443
+    ]
+   },
+   "train + valid": {
+    "right": 262,
+    "songs": 290,
+    "accuracy": 0.9034,
+    "interval": [
+     0.8482,
+     0.9457
+    ]
+   }
+  }
+ },
+ "genres": [
+  "blues",
+  "classical",
+  "country",
+  "disco",
+  "hiphop",
+  "jazz",
+  "metal",
+  "pop",
+  "reggae",
+  "rock"
+ ],
+ "confusion of the chosen, fitted on train": [
+  [
+   31,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   31,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   29,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   28,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   26,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   27,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   27,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   5,
+   1,
+   0,
+   0,
+   24,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   2,
+   0,
+   0,
+   0,
+   22,
+   0
+  ],
+  [
+   5,
+   1,
+   1,
+   4,
+   1,
+   0,
+   4,
+   0,
+   0,
+   16
+  ]
+ ]
+}

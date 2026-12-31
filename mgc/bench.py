@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from joblib import Parallel, delayed
 
 from . import cnn, data, encoders, probe, stats
 
@@ -88,7 +89,10 @@ def everyone() -> None:
     song = np.arange(len(y))
     result = {}
     for way, group in (("songs", song), ("artists", artist)):
-        single = {n: probe.out_of_fold(x[n][:, :, s["layer"]], y, group, s["strength"]) for n, s in singles.items()}
+        scored = Parallel(n_jobs=-1)(
+            delayed(probe.out_of_fold)(x[n][:, :, s["layer"]], y, group, s["strength"]) for n, s in singles.items()
+        )
+        single = dict(zip(singles, scored, strict=True))
         for names in dict.fromkeys([tuple(choice["best"]), *((n,) for n in singles)]):
             p = np.mean([single[n] for n in names], 0)
             each = [float((q.argmax(1) == y).mean()) for q in p]

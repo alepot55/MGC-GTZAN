@@ -12,6 +12,8 @@ WAYS = {
     "songs": "songs kept whole",
     "artists": "artists kept apart",
 }
+NAMES = {"muq": "MuQ", "mulan": "MuQ-MuLan", "mert": "MERT", "clap": "CLAP",
+         "flamingo": "Audio Flamingo 3", "music-flamingo": "Music Flamingo"}  # fmt: skip
 LEFT, RIGHT, LOW, HIGH = 300, 700, 0.5, 1.0
 
 
@@ -23,7 +25,10 @@ def rows() -> list[tuple[str, float, float, float] | str]:
     found += [(WAYS[w], leak[w]["pieces"]["accuracy"], *leak[w]["pieces"]["interval"]) for w in WAYS if w in leak]
     found.append("Pretrained encoders, artists kept apart")
     ranked = sorted(everyone.items(), key=lambda item: -item[1]["artists"]["accuracy"])
-    return found + [(name, m["artists"]["accuracy"], *m["artists"]["interval"]) for name, m in ranked]
+    return found + [
+        (" + ".join(NAMES[n] for n in name.split(" + ")), m["artists"]["accuracy"], *m["artists"]["interval"])
+        for name, m in ranked
+    ]
 
 
 def draw(theme: str) -> str:

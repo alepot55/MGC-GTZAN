@@ -1,0 +1,97 @@
+{
+ "best": [
+  "muq",
+  "flamingo"
+ ],
+ "scores": {
+  "muq": 0.8664580073030778,
+  "mulan": 0.8977569118414189,
+  "mert": 0.8179447052686489,
+  "clap": 0.8304642670839854,
+  "flamingo": 0.9165362545644236,
+  "music-flamingo": 0.8487219613980177,
+  "muq + mulan": 0.9050599895670318,
+  "muq + mert": 0.854981742305686,
+  "muq + clap": 0.8659363588941054,
+  "muq + flamingo": 0.9248826291079812,
+  "muq + music-flamingo": 0.8779342723004695,
+  "mulan + mert": 0.883150756390193,
+  "mulan + clap": 0.8914971309337506,
+  "mulan + flamingo": 0.9212310902451748,
+  "mulan + music-flamingo": 0.8935837245696401,
+  "mert + clap": 0.8534167970787689,
+  "mert + flamingo": 0.8841940532081377,
+  "mert + music-flamingo": 0.8701095461658842,
+  "clap + flamingo": 0.8993218570683359,
+  "clap + music-flamingo": 0.8591549295774648,
+  "flamingo + music-flamingo": 0.8800208659363589,
+  "muq + mulan + mert": 0.892018779342723,
+  "muq + mulan + clap": 0.8972352634324465,
+  "muq + mulan + flamingo": 0.9238393322900366,
+  "muq + mulan + music-flamingo": 0.8961919666145018,
+  "muq + mert + clap": 0.8685446009389671,
+  "muq + mert + flamingo": 0.8935837245696401,
+  "muq + mert + music-flamingo": 0.8805425143453313,
+  "muq + clap + flamingo": 0.9040166927490871,
+  "muq + clap + music-flamingo": 0.8763693270735524,
+  "muq + flamingo + music-flamingo": 0.8988002086593636,
+  "mulan + mert + clap": 0.8810641627543035,
+  "mulan + mert + flamingo": 0.9149713093375065,
+  "mulan + mert + music-flamingo": 0.8914971309337506,
+  "mulan + clap + flamingo": 0.9149713093375065,
+  "mulan + clap + music-flamingo": 0.8909754825247783,
+  "mulan + flamingo + music-flamingo": 0.9045383411580594,
+  "mert + clap + flamingo": 0.8868022952529995,
+  "mert + clap + music-flamingo": 0.8732394366197183,
+  "mert + flamingo + music-flamingo": 0.8956703182055294,
+  "clap + flamingo + music-flamingo": 0.883150756390193,
+  "muq + mulan + mert + clap": 0.8862806468440271,
+  "muq + mulan + mert + flamingo": 0.9123630672926447,
+  "muq + mulan + mert + music-flamingo": 0.8946270213875848,
+  "muq + mulan + clap + flamingo": 0.9144496609285342,
+  "muq + mulan + clap + music-flamingo": 0.8967136150234741,
+  "muq + mulan + flamingo + music-flamingo": 0.9092331768388107,
+  "muq + mert + clap + flamingo": 0.8935837245696401,
+  "muq + mert + clap + music-flamingo": 0.8805425143453313,
+  "muq + mert + flamingo + music-flamingo": 0.8982785602503912,
+  "muq + clap + flamingo + music-flamingo": 0.8941053729786124,
+  "mulan + mert + clap + flamingo": 0.9003651538862807,
+  "mulan + mert + clap + music-flamingo": 0.8909754825247783,
+  "mulan + mert + flamingo + music-flamingo": 0.9066249347939489,
+  "mulan + clap + flamingo + music-flamingo": 0.9061032863849765,
+  "mert + clap + flamingo + music-flamingo": 0.8914971309337506,
+  "muq + mulan + mert + clap + flamingo": 0.9061032863849765,
+  "muq + mulan + mert + clap + music-flamingo": 0.8925404277516954,
+  "muq + mulan + mert + flamingo + music-flamingo": 0.9102764736567553,
+  "muq + mulan + clap + flamingo + music-flamingo": 0.908189880020866,
+  "muq + mert + clap + flamingo + music-flamingo": 0.892018779342723,
+  "mulan + mert + clap + flamingo + music-flamingo": 0.8982785602503912,
+  "muq + mulan + mert + clap + flamingo + music-flamingo": 0.9045383411580594
+ },
+ "singles": {
+  "muq": {
+   "layer": 4,
+   "strength": 0.001
+  },
+  "mulan": {
+   "layer": 0,
+   "strength": 0.001
+  },
+  "mert": {
+   "layer": 9,
+   "strength": 0.1
+  },
+  "clap": {
+   "layer": 0,
+   "strength": 0.001
+  },
+  "flamingo": {
+   "layer": 32,
+   "strength": 0.001
+  },
+  "music-flamingo": {
+   "layer": 28,
+   "strength": 0.1
+  }
+ }
+}

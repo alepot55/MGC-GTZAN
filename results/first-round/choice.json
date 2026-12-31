@@ -1,0 +1,41 @@
+{
+ "best": [
+  "muq",
+  "mulan"
+ ],
+ "scores": {
+  "muq": 0.8664580073030778,
+  "mulan": 0.8977569118414189,
+  "mert": 0.8179447052686489,
+  "clap": 0.8304642670839854,
+  "muq + mulan": 0.9050599895670318,
+  "muq + mert": 0.854981742305686,
+  "muq + clap": 0.8659363588941054,
+  "mulan + mert": 0.883150756390193,
+  "mulan + clap": 0.8914971309337506,
+  "mert + clap": 0.8534167970787689,
+  "muq + mulan + mert": 0.892018779342723,
+  "muq + mulan + clap": 0.8972352634324465,
+  "muq + mert + clap": 0.8685446009389671,
+  "mulan + mert + clap": 0.8810641627543035,
+  "muq + mulan + mert + clap": 0.8862806468440271
+ },
+ "singles": {
+  "muq": {
+   "layer": 4,
+   "strength": 0.001
+  },
+  "mulan": {
+   "layer": 0,
+   "strength": 0.001
+  },
+  "mert": {
+   "layer": 9,
+   "strength": 0.1
+  },
+  "clap": {
+   "layer": 0,
+   "strength": 0.001
+  }
+ }
+}

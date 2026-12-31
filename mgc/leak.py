@@ -23,7 +23,7 @@ def main() -> None:
     print(len(ids), "clips read", flush=True)
     Path(out).mkdir(parents=True, exist_ok=True)
     for seed in map(int, seeds):
-        p = cnn.compare(x, y, artist, way, seed, EPOCHS)
+        p = cnn.compare(x, y, artist, way, seed, EPOCHS, Path(out))
         pieces = (p.argmax(-1) == y[:, None]).mean()
         songs = (p.mean(1).argmax(-1) == y).mean()
         print(f"RESULT {way} seed {seed}: pieces {pieces:.4f}, songs {songs:.4f}", flush=True)

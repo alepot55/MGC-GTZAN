@@ -95,15 +95,23 @@ def train(x: np.ndarray, y: np.ndarray, new: np.ndarray, seed: int, epochs: int,
         return torch.cat([net(part).float().softmax(1) for part in ready(new).split(256)]).numpy()
 
 
-def compare(x, y, artist, way: str, seed: int, epochs: int, log=print) -> np.ndarray:
-    """Out-of-fold probabilities (clips, 10, genres) for one way of splitting."""
+def compare(x, y, artist, way: str, seed: int, epochs: int, keep: Path | None = None, log=print) -> np.ndarray:
+    """Out-of-fold probabilities (clips, 10, genres) for one way of splitting.
+
+    With `keep`, each fold is saved there as it ends, and a second run starts from the ones it finds.
+    """
     clips = len(x)
     pieces = x.reshape(-1, BINS, FRAMES)
     label, song = np.repeat(y, PIECES), np.repeat(np.arange(clips), PIECES)
     result = np.zeros((len(pieces), y.max() + 1), "float32")
     for number, (fit, held) in enumerate(folds(way, label, song, np.repeat(artist, PIECES), seed), 1):
-        start = time.time()
+        start, saved = time.time(), keep and keep / f"fold-{way}-{seed}-{number}.npy"
+        if saved and saved.exists():
+            result[held] = np.load(saved)
+            continue
         result[held] = train(pieces[fit], label[fit], pieces[held], seed, epochs)
+        if saved:
+            np.save(saved, result[held])
         right = (result[held].argmax(1) == label[held]).mean()
         log(f"{way}, seed {seed}, fold {number}: {right:.4f} of the pieces, {time.time() - start:.0f} s", flush=True)
     return result.reshape(clips, PIECES, -1)

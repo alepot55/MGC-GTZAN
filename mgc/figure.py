@@ -23,7 +23,7 @@ def rows() -> list[tuple[str, float, float, float] | str]:
     everyone = json.loads((RESULTS / "everyone.json").read_text())["models"]
     found: list = ["Network of 2025, 3 second pieces"]
     found += [(WAYS[w], leak[w]["pieces"]["accuracy"], *leak[w]["pieces"]["interval"]) for w in WAYS if w in leak]
-    found.append("Pretrained encoders, artists kept apart")
+    found.append("Pretrained models, whole clips, artists kept apart")
     ranked = sorted(everyone.items(), key=lambda item: -item[1]["artists"]["accuracy"])
     return found + [
         (" + ".join(NAMES[n] for n in name.split(" + ")), m["artists"]["accuracy"], *m["artists"]["interval"])
@@ -40,7 +40,7 @@ def draw(theme: str) -> str:
     body, y = [], 14
     for row in rows():
         if isinstance(row, str):
-            y += 22
+            y += 34 if body else 22
             body.append(f'<text x="0" y="{y}" font-weight="600" fill="{ink}">{row}</text>')
         else:
             label, value, low, high = row
